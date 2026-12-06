@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados - PetAdvisor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="card card-resultados">
+        <div class="header">
+            <span class="badge">🐾 Resultados</span>
+            <h1>Evaluación para tu {{ respuestas['especie'] }}</h1>
+        </div>
+
+        {% if not resultados %}
+            <div class="res-item todo-bien">
+                <strong>✨ ¡Todo en orden!</strong>
+                <p>No se encontraron alertas ni recomendaciones pendientes.</p>
+            </div>
+        {% else %}
+            <div class="lista-resultados">
+                {% for r in resultados %}
+                    <div class="res-item {{ r['tipo'] | replace(' ', '-') }}">
+                        <span class="etiqueta">{{ r['tipo'] | upper }}</span>
+                        <p class="mensaje">{{ r['mensaje'] }}</p>
+                        <div class="fuentes">
+                            {% for f in r['fuentes'] %}
+                                <small>📚 {{ f }}</small>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="acciones centro">
+            <a href="{{ url_for('reiniciar') }}" class="btn-principal">Evaluar otra mascota</a>
+        </div>
+    </div>
+</body>
+</html>

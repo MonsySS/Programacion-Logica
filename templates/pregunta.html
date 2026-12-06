@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetAdvisor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <span class="badge">🐾 PetAdvisor</span>
+            <h1>{{ info['texto'] }}</h1>
+        </div>
+
+        <form method="POST">
+            <input type="hidden" name="id_p" value="{{ id_p }}">
+
+            {% if info['tipo'] == 'opcion' %}
+                <div class="opciones">
+                    {% for op in opciones %}
+                        <label class="opcion-item">
+                            <input type="radio" name="respuesta" value="{{ op }}" required>
+                            <span>{{ op | capitalize }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+
+            {% elif info['tipo'] == 'multiple' %}
+                <div class="opciones">
+                    {% for op in opciones %}
+                        <label class="opcion-item">
+                            <input type="checkbox" name="respuesta" value="{{ op }}">
+                            <span>{{ op | capitalize }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+
+            {% elif info['tipo'] == 'numero' %}
+                <input type="number" step="any" name="respuesta" class="input-num" placeholder="Escribe un número..." required autofocus>
+            {% endif %}
+
+            <div class="acciones">
+                {% if hay_anterior %}
+                    <a href="{{url_for('anterior')}}" class="btn-secundario">← Anterior</a>
+                {% else %}
+                    <span></span>
+                {% endif %}
+                <button type="submit" class="btn-principal">Siguiente →</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
